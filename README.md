@@ -118,12 +118,14 @@ msedge --headless --disable-gpu --hide-scrollbars --window-size=1100,760 ^
 - 永不自动信:T/十字交叉的电气语义;稀疏图均分切块会诱发幻觉符号,禁止均分
 - 显存不足会被静默截断:保持 ≥5GB 空闲,或 `--kv q8_0 --max-tokens 8000`
 
-## 与同类项目的关系(2026-12 调研)
+## 电路教育
 
-- **通用图→SVG 模型/工具**:[baidu/Unlimited-SVG](https://github.com/baidu/Unlimited-SVG)(本流程底座)、[StarVector](https://github.com/joanrod/star-vector)、vtracer/potrace——无电路语义,不做水印预处理、小符号补追与源码审计
-- **电路图→网表的学术管线**:SINA(YOLO+CCL+GPT-4o)、RoCktNet、Hand-Drawn-Circuit-Diagram-Recognition 等——需自行训练检测器、多面向手绘图、输出 SPICE 网表而非可渲染 SVG,且多数仍依赖云端 API 做元件裁决
-- **云端 VLM 识别 skill**(如 OpenClaw 的 circuit-diagram-recognition):按张计费、输出 JSON、无几何、不可复现
-- **本项目**:电路专用 + 全本地 + agent skill 形态(去水印 / 多尺度补追 / 无视觉源码审计的完整工作流);据我们所知,这是 Unlimited-SVG 生态中第一个电路专用的本地追踪管线
+印刷教材、课件和试卷上的电路图,拍下来或扫下来就能追成 SVG,放进讲义、笔记和作业讲评,不用按原图重画。
+
+- **讲义与课件**:灰底照片、浅灰印章先清洗再 trace,得到可缩放的矢量图。同一张图 `--preset exact` 结果稳定,改版时可以重跑核对。
+- **题目留在本地**:习题照片不必上传云端。trace 之后,讲解和批改只读 SVG 文本。
+- **对照着学**:导线、矩形电阻、端子和标注通常直接可用,可以把 SVG 渲染图和原图并排看。运放框里的小符号和接地,按 SKILL.md 裁剪补追。
+- **接着做题**:SVG 是几何证据。串并联、Y/△ 可以按 [references/svg-topology-reading.md](references/svg-topology-reading.md) 从坐标读回来。T 型和十字交叉要先确认连没连上,再列方程。
 
 ## 许可与致谢
 
