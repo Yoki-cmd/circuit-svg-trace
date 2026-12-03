@@ -2,7 +2,7 @@
 
 Turn a photo of a circuit diagram into structured SVG on your own GPU, in about 10 seconds.
 
-这是一个可以给agent使用的电路识图skill，把印刷或拍下来的电路图,在本机追成可渲染、可审计的 SVG。RTX 4060 Ti 上大约 8–11 秒。底座是 [Limn](https://github.com/NairoDorian/Limn_Image_to_SVG) 与百度 [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG),本仓库是去水印、多尺度补追和源码审计。效果如下：
+这是一个可以给agent使用的电路识图skill，把印刷或拍下来的电路图,在本机追成可渲染、可审计的 SVG。RTX 4060 Ti 上大约 8–11 秒。底座是 [Limn](https://github.com/NairoDorian/Limn_Image_to_SVG) 与百度 [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG),本仓库是去水印、多尺度补追和源码审计。解决前沿VLM在结构化电路图识别的任务上准确率低下的问题。效果如下：
 
 ![demo](docs/demo-compare.png)
 
