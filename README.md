@@ -2,7 +2,7 @@
 
 Turn a photo of a circuit diagram into structured SVG on your own GPU, in about 10 seconds.
 
-把印刷或拍下来的电路图,在本机追成可渲染、可审计的 SVG。RTX 4060 Ti 上大约 8–11 秒。底座是 [Limn](https://github.com/NairoDorian/Limn_Image_to_SVG) 与百度 [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG),本仓库是去水印、多尺度补追和源码审计。
+这是一个可以给agent使用的电路识图skill，把印刷或拍下来的电路图,在本机追成可渲染、可审计的 SVG。RTX 4060 Ti 上大约 8–11 秒。底座是 [Limn](https://github.com/NairoDorian/Limn_Image_to_SVG) 与百度 [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG),本仓库是去水印、多尺度补追和源码审计。效果如下：
 
 ![demo](docs/demo-compare.png)
 
@@ -35,11 +35,11 @@ start out\clean.svg
 | 结果形态 | JSON/文字描述,几何丢失,无法渲染核对 | 结构化 SVG:可渲染、可审计、可转 TikZ、可进 IR 下游 |
 | 可靠性 | 前沿 VLM 在结构化工程图纸任务上准确率不足 60%(Enginuity benchmark, 2026) | 几何确定性输出 + 源码级审计清单;T/十字语义仍须人工复核(见「能力边界」) |
 
-## 效果(诚实实测)
+## 效果(如上图)
 
 复杂差分放大电路(拍照灰底、两处 ±u_id/2 分式标注):去水印清洗 → trace 9.3 s(Q8 / RTX 4060 Ti)→ 124 元素 + 32 标注,`ended: end`。
 
-无视觉源码审计 + 原图像素核对发现的缺陷与处置(逐条披露):
+无视觉审计 + 原图像素核对发现的缺陷与处置(逐条披露):
 - **漏画**:输入端子到电源竖线的水平导线 1 根 → 按原图补画
 - **多画**:电源圆内一条水平直径(原图无此笔画)→ 删除
 - **下标误读 6 处**:Rc→Re(尾电阻)、u_0d→u_od、u_l1/u_l2/u_ld→u_i1/u_i2/u_id、i_b3→i_b1 / i_b3→i_b2 → 按字形像素 + 电路惯例修正
