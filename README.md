@@ -108,9 +108,12 @@ python scripts/clean_watermark.py input.png clean.png --trim-border
 :: 1. 追踪(批量就传文件夹)
 limn trace clean.png --preset exact --quant q8_0 -o out\
 
-:: 2. 渲染核对(Edge headless;--screenshot 必须给原生 Windows 路径)
+:: 2. 渲染核对(Edge headless)。--screenshot 必须是原生绝对路径,用 %CD% 展开,不要写死盘符
+set "SHOT=%CD%\render.png"
+set "SVG=%CD%\out\clean.svg"
+set "SVGURL=%SVG:\=/%"
 msedge --headless --disable-gpu --hide-scrollbars --window-size=1100,760 ^
-  --screenshot='C:\full\path\render.png' "file:///C:/full/path/out/clean.svg"
+  --screenshot="%SHOT%" "file:///%SVGURL%"
 ```
 
 产物:`out\clean.svg` + `out\clean.limn.txt`(tokens/耗时/elements/warnings;`ended: end` 为正常结束)。

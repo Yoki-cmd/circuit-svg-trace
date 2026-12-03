@@ -95,7 +95,7 @@ limn trace "<图片或文件夹>" --preset exact --quant q8_0 -o "<输出目录>
 - 小显存机型:`--quant q4_k_m`(模型须已 `limn models download q4_k_m`)。
 - 产物:`<名>.svg` + `<名>.limn.txt`(tokens/耗时/elements/texts/warnings)。
 - 性能基准(RTX 4060 Ti 8G):全图 ~265 tok/s、8-11 s;裁剪图 3-4 s。`ended: end` 为正常结束。
-- limn 是原生程序:Windows 下参数传 Windows 路径(`E:\...`),不要传 `/e/...` MSYS 路径。
+- limn 是原生程序:Windows 下参数传盘符绝对路径(可用 `%CD%`),不要传 `/c/...` 这种 MSYS 路径。
 - 跑之前 `nvidia-smi` 看空闲显存:不足 ~5GB 会被静默截断(见 §6),先关占显存程序,并加 `--kv q8_0 --max-tokens 8000` 提上下文。
 
 ## 3. 多尺度放大细则(核心,实测标定)
@@ -137,12 +137,15 @@ transform translate/scale。Limn 版反算公式:`x_img = x_svg·W/1024`、`y_im
 这类判断规则写不全,必须由模型下。
 快速路径做第 1-2 步;要拿 SVG 当证据、进下游或用户要求深度核验时加做 3-5,不接受"能跑"式结论。
 
-1. **渲染**:Edge headless 截图,`--screenshot` 必须给**原生 Windows 路径**(MSYS 路径静默失败、不产出文件):
+1. **渲染**:Edge headless 截图,`--screenshot` 必须给**原生 Windows 绝对路径**(MSYS 路径静默失败、不产出文件)。用 `%CD%` 展开当前目录,不要写死盘符:
+   ```bat
+   set "SHOT=%CD%\out.png"
+   set "SVG=%CD%\x.svg"
+   set "SVGURL=%SVG:\=/%"
+   msedge --headless --disable-gpu --hide-scrollbars --window-size=<宽,高> ^
+     --screenshot="%SHOT%" "file:///%SVGURL%"
    ```
-   msedge --headless --disable-gpu --hide-scrollbars --window-size=<宽,高> \
-     --screenshot='C:\...\out.png' "file:///C:/.../x.svg"
-   ```
-   msedge 不在 PATH 时用全路径 `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`。
+   msedge 不在 PATH 时用 `%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe`。
 2. **模型无视觉核验(默认必做)**:模型通读 SVG 源码,输出缺陷清单(带 viewBox/图像坐标,换算公式见 §4)。核验清单:
    - **元件端子接触**:每个 rect 的上/下端子中点应有导线端点或节点贴合(电阻端子必须接线,最强信号);
    - **自由线端**:非拐角/接续的线端应落在其它几何体上。豁免符号结构:电容/电池是成对平行极板(间距 ~15 单位是特征不是断线);三极管杠的上下端天然悬空;
