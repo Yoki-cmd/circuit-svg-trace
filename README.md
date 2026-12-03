@@ -59,6 +59,7 @@ start out\clean.svg
 - 多尺度追踪:整图 1x 出骨架,运放框/接地支路等小符号定向裁剪 3–5x 补追
 - 无视觉核验:直接审计 SVG 源码(端子接触、悬空线端、符号解剖、计数对照),明显缺陷按同图既有模式补画并逐条披露
 - 可复现:`--preset exact` 贪心解码,同图逐字节一致
+- 拉直后处理:估计整幅拍摄倾角并转正;斜导线保持斜角,只把接近水平/竖直的线吸到轴上
 
 ## 环境要求
 
@@ -107,6 +108,9 @@ python scripts/clean_watermark.py input.png clean.png --trim-border
 
 :: 1. 追踪(批量就传文件夹)
 limn trace clean.png --preset exact --quant q8_0 -o out\
+
+:: 1b. 放平倾斜拍摄。正的图不会改坐标;斜导线保持斜角
+python scripts\straighten_svg.py out\clean.svg out\clean.straight.svg
 
 :: 2. 渲染核对(Edge headless;--screenshot 必须给原生 Windows 路径)
 msedge --headless --disable-gpu --hide-scrollbars --window-size=1100,760 ^
