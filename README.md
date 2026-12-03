@@ -1,12 +1,31 @@
 # circuit-svg-trace
 
-把"AI 识别电路图"从**每次花 token 问云端 VLM**变成**本地一次 trace、LLM 只读 2K token 的 SVG 文本**:基于 [Limn](https://github.com/NairoDorian/Limn_Image_to_SVG)(Apache-2.0)+ 百度 [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG) 的 GGUF 权重,把印刷/拍照电路图在本地追踪成结构化 SVG,RTX 4060 Ti 8G 上每张 8–11 秒,图像理解 **0 token**。
+Turn a photo of a circuit diagram into structured SVG on your own GPU, in about 10 seconds.
 
-Local pipeline that traces printed/photographed circuit diagrams into structured SVG on your own GPU — zero image tokens, reproducible output, auditable geometry. Watermark removal → Limn/Unlimited-SVG trace → source-level audit → targeted crop re-tracing. No cloud, no API key.
+把印刷或拍下来的电路图,在本机追成可渲染、可审计的 SVG。RTX 4060 Ti 上大约 8–11 秒。底座是 [Limn](https://github.com/NairoDorian/Limn_Image_to_SVG) 与百度 [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG),本仓库是去水印、多尺度补追和源码审计。
 
-**输出是候选证据,不是拓扑真理**:导线/矩形电阻/标注可靠;T 型与十字交叉的电气语义必须人工或确定性管线复核。
+![demo](docs/demo-compare.png)
+
+导线、矩形电阻和标注可以直接用。T 型和十字交叉的电气含义需要人工复核。
+
+## 试跑
+
+NVIDIA GPU(≥8GB 显存用 Q8_0,6GB 档用 Q4_K_M),磁盘大约 4.5GB。先按下方「安装」装好 Limn 与模型。
+
+```bat
+:: 有水印或灰底先清洗;纯白底电子导出图可跳过
+python scripts/clean_watermark.py input.png clean.png --trim-border
+
+limn trace clean.png --preset exact --quant q8_0 -o out\
+
+start out\clean.svg
+```
+
+产物是 `out\clean.svg`。渲染截图、国内镜像和完整参数见下方「安装」「使用」。trace 之后 LLM 只读 SVG 文本,图像理解 0 token。
 
 ## 为什么:省 token、快、可复现
+
+把电路图识别从每次上传给云端 VLM,变成本地一次 trace:同一张图 `--preset exact` 逐字节一致,之后对话只读约 2K token 的 SVG 文本。无云端、无 API key。
 
 | 维度 | 云端 VLM 直接识别(GPT-4o / Claude / Qwen-VL API) | 本流程 |
 |---|---|---|
@@ -17,8 +36,6 @@ Local pipeline that traces printed/photographed circuit diagrams into structured
 | 可靠性 | 前沿 VLM 在结构化工程图纸任务上准确率不足 60%(Enginuity benchmark, 2026) | 几何确定性输出 + 源码级审计清单;T/十字语义仍须人工复核(见「能力边界」) |
 
 ## 效果(诚实实测)
-
-![demo](docs/demo-compare.png)
 
 复杂差分放大电路(拍照灰底、两处 ±u_id/2 分式标注):去水印清洗 → trace 9.3 s(Q8 / RTX 4060 Ti)→ 124 元素 + 32 标注,`ended: end`。
 
