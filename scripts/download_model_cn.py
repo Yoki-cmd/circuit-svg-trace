@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""国内网络下载 Unlimited-SVG GGUF(hf-mirror 强制 TLS1.2 + 12 线程分块 + sha256 校验)。
+r"""国内网络下载 Unlimited-SVG GGUF(hf-mirror 强制 TLS1.2 + 12 线程分块 + sha256 校验)。
 
 为什么需要它:limn 自带下载器在部分国内网络下 TLS 被重置;本脚本走 hf-mirror.com,
 逐块 Range 下载、断点续传、拼合后校验 sha256(与 limn catalog 钉死的值一致)。
 
 用法:
-    python download_model_cn.py q8_0  --out D:\\limn-models-staging
-    python download_model_cn.py q4_k_m --out D:\\limn-models-staging
-    python download_model_cn.py all   --out D:\\limn-models-staging
+    python download_model_cn.py q8_0  --out %LOCALAPPDATA%\limn-models-staging
+    python download_model_cn.py q4_k_m --out %LOCALAPPDATA%\limn-models-staging
+    python download_model_cn.py all   --out %LOCALAPPDATA%\limn-models-staging
 下完后:
     limn models import <out目录>
 """
